@@ -1,0 +1,155 @@
+<div class="container mt-4">
+  <div class="row">
+    <!-- Vehicle List (col-8) -->
+    <div class="col-md-8">
+      <div class="card shadow-sm">
+        <div class="table-header">Vehicle List</div>
+
+        <div class="card-body">
+          <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+              <tr>
+                <th>CarId</th>
+                <th>Brand</th>
+                <th>Model</th>
+                <th>Year</th>
+                <th>Color</th>
+                <th>Daily Rate</th>
+                <th>Reg No</th>
+                <th>Image</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of carList; track $index) {
+              <tr>
+                <td>{{ $index }}</td>
+                <td>{{ item.brand }}</td>
+                <td>{{ item.model }}</td>
+                <td>{{ item.year }}</td>
+                <td>{{ item.color }}</td>
+                <td>{{ item.dailyRate }}</td>
+                <td>{{ item.regNo }}</td>
+                <!-- <td>{{item.brand}}</td> -->
+                <td><img src="car.jpg" alt="Car" width="60" /></td>
+                <td>
+                  <button class="btn btn-sm btn-edit" (click)="onEdit(item)">
+                    <i class="fa fa-edit me-1"></i> Edit
+                  </button>
+
+                  <button
+                    class="btn btn-sm btn-delete"
+                    (click)="onDeleteCaById(item.carId)"
+                  >
+                    <i class="fa fa-trash me-1"></i> Delete
+                  </button>
+                </td>
+              </tr>
+              }
+
+              <!-- More rows dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vehicle Form (col-4) -->
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="form-header">Add / Edit Vehicle</div>
+        <div class="card-body">
+          <form>
+            <div class="mb-3">
+              <label class="form-label">Brand</label>
+              <input
+                type="text"
+                [(ngModel)]="newCarObj.brand"
+                name="brand"
+                class="form-control"
+                placeholder="Enter brand"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Model</label>
+              <input
+                type="text"
+                [(ngModel)]="newCarObj.model"
+                name="model"
+                class="form-control"
+                placeholder="Enter model"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Year</label>
+              <input
+                type="number"
+                [(ngModel)]="newCarObj.year"
+                name="year"
+                class="form-control"
+                placeholder="Enter year"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Color</label>
+              <input
+                type="text"
+                [(ngModel)]="newCarObj.color"
+                name="color"
+                class="form-control"
+                placeholder="Enter color"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Daily Rate</label>
+              <input
+                type="number"
+                [(ngModel)]="newCarObj.dailyRate"
+                name="dailyRate"
+                class="form-control"
+                placeholder="Enter rate per day"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Reg No</label>
+              <input
+                type="text"
+                [(ngModel)]="newCarObj.regNo"
+                name="regNo"
+                class="form-control"
+                placeholder="Enter registration no"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Car Image URL</label>
+              <input
+                type="text"
+                [(ngModel)]="newCarObj.carImage"
+                name="carImage"
+                class="form-control"
+                placeholder="Paste image URL"
+              />
+            </div>
+            @if (newCarObj.carId == 0) {
+            <button
+              type="button"
+              (click)="onSaveCar()"
+              class="btn btn-primary w-100"
+            >
+              Save Vehicle
+            </button>
+            }@else {
+            <button
+              type="button"
+              (click)="onUpdateCar()"
+              class="btn btn-warning w-100"
+            >
+              Update Vehicle
+            </button>
+            }
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

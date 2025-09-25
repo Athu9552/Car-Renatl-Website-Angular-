@@ -1,0 +1,141 @@
+<!-- Bootstrap CSS & Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+  .card {
+    border-radius: 15px;
+  }
+
+  .card-header {
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+  }
+
+  /* Booking Card */
+  .booking-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px solid #eee;
+    transition: all 0.3s ease;
+    margin-bottom: 12px;
+  }
+
+  .booking-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    border-color: #ffc107;
+  }
+
+  .booking-card p {
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+  }
+
+  .booking-card i {
+    width: 20px;
+  }
+
+  /* Icon Colors */
+  .text-red { color: #dc3545; }
+  .text-blue { color: #0d6efd; }
+  .text-green { color: #198754; }
+  .text-orange { color: #fd7e14; }
+  .text-purple { color: #6f42c1; }
+  .text-teal { color: #20c997; }
+
+  /* Form inputs */
+  .form-control:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 5px rgba(255, 193, 7, 0.5);
+  }
+
+  button.btn-success i {
+    vertical-align: middle;
+  }
+</style>
+
+<div class="container mt-4">
+  <div class="row">
+    <!-- Booking List -->
+    <div class="col-md-8">
+      <div class="card shadow-sm">
+        
+        <div class="table-header">
+          Booking Records
+        </div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-12">
+              @for (item of bookingList; track $index) {
+              <div class="booking-card">
+                <h6 class="fw-bold text-blue"><i class="bi bi-card-checklist me-2"></i>Booking #{{$index + 1}}</h6>
+                <p><i class="bi bi-person-fill text-purple me-2"></i><strong>Name:</strong> {{item.customerName}}</p>
+                <p><i class="bi bi-car-front-fill text-orange me-2"></i><strong>Reg No:</strong> {{item.brand}} {{item.model}}</p>
+                <p><i class="bi bi-telephone-fill text-green me-2"></i><strong>Mobile:</strong> {{item.mobileNo}}</p>
+                <p><i class="bi bi-calendar-event-fill text-blue me-2"></i><strong>Date:</strong> {{item.bookingDate |date:'dd-MM-yy'}}</p>
+                <p><i class="bi bi-percent text-teal me-2"></i><strong>Discount:</strong> {{item.discount}}</p>
+                <p><i class="bi bi-currency-dollar text-green me-2"></i><strong>Total Bill:</strong> {{item.totalBillAmount}}</p>
+              </div>
+              }
+            </div>
+            <!-- Repeat booking cards here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking Form -->
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="form-header">
+          Add/Edit Booking
+        </div>
+        <div class="card-body">
+          <form [formGroup]="bookingForm">
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label text-purple"><i class="bi bi-person-fill me-1"></i>Name</label>
+                <input type="text" formControlName="customerName" class="form-control" placeholder="Enter Name">
+              </div>
+              <div class="col-6">
+                <label class="form-label text-teal"><i class="bi bi-geo-alt-fill me-1"></i>City</label>
+                <input type="text" formControlName="customerCity" class="form-control" placeholder="Enter City">
+              </div>
+              <div class="col-6">
+                <label class="form-label text-green"><i class="bi bi-telephone-fill me-1"></i>Mobile</label>
+                <input type="text" formControlName="mobileNo" class="form-control" placeholder="Enter Mobile">
+              </div>
+              <div class="col-6">
+                <label class="form-label text-red"><i class="bi bi-envelope-fill me-1"></i>Email</label>
+                <input type="email" formControlName="email" class="form-control" placeholder="Enter Email">
+              </div>
+              <div class="col-6">
+                <label class="form-label text-orange"><i class="bi bi-car-front-fill me-1"></i>Car ID</label>
+                <select name="" id="" formControlName="carId" class="form-select">
+                  @for (item of carList; track $index) {
+                    <option [value]="item.carId">{{item.regNo}}</option>
+                  }
+                </select>
+              </div>
+              <div class="col-6">
+                <label class="form-label text-blue"><i class="bi bi-calendar-event-fill me-1"></i>Date</label>
+                <input type="date" formControlName="bookingDate" class="form-control">
+              </div>
+              <div class="col-6">
+                <label class="form-label text-teal"><i class="bi bi-percent me-1"></i>Discount</label>
+                <input type="number" formControlName="discount" class="form-control" placeholder="Discount">
+              </div>
+              <div class="col-6">
+                <label class="form-label text-green"><i class="bi bi-currency-dollar me-1"></i>Total Bill</label>
+                <input type="number" formControlName="totalBillAmount" class="form-control" placeholder="Total Bill">
+              </div>
+            </div>
+            <button type="button" (click)="onSave()" class="btn btn-success mt-3 w-100"><i class="bi bi-check-circle me-1"></i>Submit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

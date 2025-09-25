@@ -1,0 +1,39 @@
+.card {
+  border-radius: 12px;
+}
+
+.card-header {
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+/* Booking Card Style */
+.booking-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  border: 1px solid #eee;
+  transition: all 0.3s ease;
+}
+
+.booking-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  border-color: #ffc107;
+}
+
+.table-header {
+  background: linear-gradient(90deg, #0f0f0f, #1a1a1a, #2e2e2e);
+  color: white;
+  font-weight: 600;
+  padding: 10px;
+  border-radius: 8px 8px 0 0;
+}
+
+.form-header {
+  color: white;
+  background: linear-gradient(90deg, #0f0f0f, #1a1a1a, #2e2e2e);
+  font-weight: 600;
+  padding: 10px;
+  border-radius: 8px 8px 0 0;
+}

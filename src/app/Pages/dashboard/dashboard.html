@@ -1,0 +1,60 @@
+<div class="container-fluid dashboard">
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-2 sidebar p-3 shadow">
+      <h4 class="text-white mb-4">CarRentalApp</h4>
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+          <a class="nav-link active text-white" routerLink="/dashboard">
+            <i class="fa fa-home me-2"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link text-white" routerLink="/vehicles">
+            <i class="fa fa-car me-2"></i> Vehicles
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link text-white" routerLink="/booking">
+            <i class="fa fa-book me-2"></i> Bookings
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-10 main p-4">
+      <h2 class="mb-4 fade-in">Welcome to Dashboard 🚗</h2>
+
+      <!-- Cards -->
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card stat-card bounce-in">
+            <div class="card-body">
+              <h5 class="card-title"><i class="fa fa-car text-primary"></i> Total Cars</h5>
+              <h2 class="text-dark">{{ totalCars }}</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card stat-card bounce-in delay-1">
+            <div class="card-body">
+              <h5 class="card-title"><i class="fa fa-book text-success"></i> Bookings</h5>
+              <h2 class="text-dark">{{ totalBookings }}</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card stat-card bounce-in delay-2">
+            <div class="card-body">
+              <h5 class="card-title"><i class="fa fa-users text-warning"></i> Customers</h5>
+              <h2 class="text-dark">{{ totalCustomers }}</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
